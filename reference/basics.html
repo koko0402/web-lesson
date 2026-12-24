@@ -7,13 +7,13 @@
 <link rel="stylesheet" href="../assets/ref.css">
 <style>
   .cmp{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:16px 0; }
-  .cmp > div{ background:rgba(255,255,255,.72); border:1.5px solid rgba(44,58,66,.2);
+  .cmp > div{ min-width:0; background:rgba(255,255,255,.72); border:1.5px solid rgba(44,58,66,.2);
               border-radius:6px; padding:14px 18px; }
   .cmp .ng{ border-left:6px solid var(--red); }
   .cmp .okc{ border-left:6px solid var(--green); }
   .cmp h4{ margin:0 0 8px; font-size:17px; }
-  .big{ font-family:var(--f-code); font-size:24px; letter-spacing:.04em; }
-  @media (max-width:760px){ .cmp{ grid-template-columns:1fr; } }
+  .big{ overflow-wrap:anywhere; font-family:var(--f-code); font-size:24px; letter-spacing:.04em; }
+  @media (max-width:760px){ .cmp{ grid-template-columns:minmax(0,1fr); } }
 </style>
 </head>
 <body>
@@ -25,7 +25,7 @@
     半角と全角、拡張子、フォルダの場所。<span class="mk">先に知っておくと、無駄に悩む時間がゼロになる。</span></p>
 
   <div class="search">
-    <input type="text" placeholder="キーワードで検索（例：全角、パス、保存、コピペ）">
+    <input type="text" aria-label="しぼり込み検索" placeholder="キーワードで検索（例：全角、パス、保存、コピペ）">
     <span class="hit"></span>
   </div>
 

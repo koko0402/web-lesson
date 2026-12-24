@@ -4,11 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Webサイトのつくりかた｜全9回</title>
+<meta name="description" content="HTML・CSS・JavaScriptを全9回で学ぶ、Web制作の入門教材。スライド、練習問題、ブラウザで動く練習ツールつき。最後はオリジナルのパーティゲームを作る。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Webサイトのつくりかた｜全9回">
+<meta property="og:description" content="HTML・CSS・JavaScriptを全9回で学ぶ、Web制作の入門教材。">
+<meta property="og:url" content="https://koko0402.github.io/web-lesson/">
+<meta property="og:image" content="https://koko0402.github.io/web-lesson/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/ref.css">
 <style>
   .hero{ display:flex; align-items:center; gap:36px; margin-bottom:6px; }
   .hero-txt{ flex:1; }
-  .hero h1{ font-size:52px; margin-bottom:16px; }
+  .hero h1{ word-break:keep-all; font-size:52px; margin-bottom:16px; }
   .hero-chara{ flex:none; width:190px; position:relative; mix-blend-mode:multiply; }
   .hero-chara img{ width:100%; display:block; }
 
@@ -56,11 +63,21 @@
   .keys kbd{ font-family:var(--f-code); font-size:13px; background:#fff;
              border:1.5px solid rgba(44,58,66,.3); border-bottom-width:3px;
              border-radius:5px; padding:2px 9px; }
+  .wide{ grid-column:1 / -1; }
+  .note.sub{ margin-top:-4px; }
+
   @media (max-width:820px){
     .days,.cards3{ grid-template-columns:1fr 1fr; }
     .cards2{ grid-template-columns:1fr; }
     .hero{ flex-direction:column-reverse; text-align:left; }
     .hero-chara{ width:130px; align-self:flex-end; }
+  }
+  @media (max-width:600px){
+    .days,.cards3{ grid-template-columns:1fr; }
+    .days,.cards2,.cards3{ gap:10px; }
+    .hero{ flex-direction:row; align-items:flex-start; gap:10px; }
+    .hero h1{ font-size:30px; }
+    .hero-chara{ width:84px; align-self:flex-start; }
   }
 </style>
 </head>
@@ -70,7 +87,7 @@
   <div class="hero">
     <div class="hero-txt">
       <div class="crumb">全9回 ／ HTML → CSS → JavaScript → 総合制作</div>
-      <h1>Webサイトのつくりかた</h1>
+      <h1>Webサイトの<wbr>つくりかた</h1>
       <p class="lead" style="margin-bottom:0">
         ぜんぶ自分の手で、1ページずつ。<br>
         最後は<span class="mk">オリジナルのパーティゲーム</span>まで作る。
@@ -85,70 +102,22 @@
     パソコンに何も入っていない状態から、<span class="mk">最初の1ページが表示されるまで30分</span>。
   </div>
 
-  <!-- ================= さわって試す ================= -->
-  <h2>さわって試す</h2>
-  <p class="note" style="margin-top:-4px">読むより速く覚えられる。<b>壊しても大丈夫</b>なので、まずここで遊んで。</p>
-  <div class="cards3">
-    <a class="mini try" href="playground/block-lab.html">
-      <b>ブロックで組む</b>
-      <span><b>打たずに</b>積むだけ。流れ図がそのままプログラムになる。<b>DAY5の前に</b></span>
-    </a>
-    <a class="mini try" href="playground/index.html">
-      <b>ライブエディタ</b>
-      <span>左に書くと右がすぐ変わる。<b>お手本15種</b>とエラー表示つき</span>
-    </a>
-    <a class="mini try" href="playground/css-gallery.html">
-      <b>CSS見本帳</b>
-      <span><b>これを選ぶとこうなる</b>を実物で104個。クリックでコードをコピー</span>
-    </a>
-    <a class="mini try" href="playground/css-lab.html">
-      <b>CSS体験ラボ</b>
-      <span>スライダーで padding・Flexbox・影が<b>どう変わるか</b>を見る</span>
-    </a>
-    <a class="mini try" href="playground/layout-lab.html">
-      <b>レイアウト練習</b>
-      <span>お題と同じ見た目になるよう値を選ぶ<b>全9問</b>。位置・サイズ・フォント</span>
-    </a>
-    <a class="mini try" href="playground/color-lab.html">
-      <b>色のページ</b>
-      <span>色を作ると<b>16進・rgb・hslが同時に出る</b>。名前140色の表と、3色を試す見本サイト</span>
-    </a>
-    <a class="mini try" href="playground/image-lab.html">
-      <b>写真のページ</b>
-      <span>重い写真を<b>ここで軽くできる</b>。形式の使い分け・大きさの目安・altの書き方・使っていい写真</span>
-    </a>
-    <a class="mini try" href="playground/font-lab.html">
-      <b>フォントのページ</b>
-      <span>見本・名前・<b>貼るだけで使えるコマンド</b>。持っていないフォントも使える</span>
-    </a>
-    <a class="mini try" href="playground/snippets.html">
-      <b>あると便利なCSS</b>
-      <span>まんなか寄せ・はみ出し・スマホ対応。<b>困ったら探す場所</b></span>
-    </a>
-    <a class="mini try" href="playground/ask-ai.html">
-      <b>AIへの質問文メーカー</b>
-      <span>空欄を埋めると、そのまま貼れる質問文ができる</span>
-    </a>
-    <a class="mini try" href="playground/typing.html" style="grid-column:span 3">
-      <b>記号タイピング</b>
-      <span><code>&lt;</code> <code>{</code> <code>"</code> <code>;</code> に指を慣らす。1日1分でいい</span>
-    </a>
-  </div>
+  <nav class="toc" aria-label="ページ内の目次">
+    <a href="#slides">スライド</a>
+    <a href="#practice">実習の見本</a>
+    <a href="#oshi">応用演習</a>
+    <a href="#final">最終作品</a>
+    <a href="#try">さわって試す</a>
+    <a href="#examples">作例</a>
+    <a href="#reference">資料</a>
+    <a href="#teach">教える人へ</a>
+  </nav>
 
-  <h2>作例（こんなのが作れる）</h2>
-  <p class="note" style="margin-top:-4px">全部この講座の範囲だけ。<b>コピーして中身を書き換える</b>のが一番速い上達法。</p>
-  <div class="cards2">
-    <a class="mini ex" href="examples/index.html" style="grid-column:span 2">
-      <b>作例集</b>
-      <span>おみくじ／割り勘けいさん／誕生日カード／リンク集。それぞれ「どこを改造すると何が変わるか」つき</span>
-    </a>
-  </div>
-
-  <h2>スライド（授業用）</h2>
+  <h2 id="slides">スライド（授業用）</h2>
   <div class="fusen" data-c="blue" style="margin-top:0">
     <b>操作</b>
     <b>矢印キー</b>で進む／戻る、O で一覧、F で全画面、Ctrl + P でPDFに。
-    画面の右半分／左半分をクリックでも進める。
+    画面の右半分／左半分をクリックでも進める。スマホは<b>左右にスワイプ</b>、向きは横がおすすめ。
     <div class="keys"><kbd>←</kbd><kbd>→</kbd><kbd>Space</kbd><kbd>O</kbd><kbd>F</kbd><kbd>Ctrl+P</kbd></div>
   </div>
 
@@ -209,8 +178,127 @@
     </a>
   </div>
 
+  <!-- ================= 実習 ================= -->
+  <h2 id="practice">実習ファイル（見本）</h2>
+  <p class="note">先に自分で書いてから開いて。写経だけだと身につかない。</p>
+  <div class="cards3">
+    <a class="mini play" href="practice/day1/index.html">
+      <b>DAY 1 ／ HTMLだけ</b><span>自己紹介ページ（step1・step2 あり）</span>
+    </a>
+    <a class="mini play" href="practice/day2/index.html">
+      <b>DAY 2 ／ 3ページ</b><span>index・spec・contact</span>
+    </a>
+    <a class="mini play" href="practice/day3/index.html">
+      <b>DAY 3 ／ CSS基本</b><span>色・文字・余白を当てた版</span>
+    </a>
+    <a class="mini play" href="practice/day4/index.html">
+      <b>DAY 4 ／ レイアウト</b><span>Flexbox・Grid・レスポンシブ</span>
+    </a>
+    <a class="mini play" href="practice/day5/index.html">
+      <b>DAY 5 ／ JS基本</b><span>5つのボタン＋音を鳴らす</span>
+    </a>
+    <a class="mini play" href="practice/day6/index.html">
+      <b>DAY 6 ／ データ</b><span>配列・状態・保存</span>
+    </a>
+  </div>
+
+  <!-- ================= 応用演習 ================= -->
+  <h2 id="oshi">応用演習（自分で作る）</h2>
+  <p class="note">見本を写すのはここまで。<b>白紙から自分のサイトを作る</b>最初の課題。DAY 4 のあとに出す。</p>
+  <a class="day final" href="final/oshi/index.html" style="display:block">
+    <div class="n">W O R K &nbsp;/ &nbsp;F A N &nbsp;S I T E</div>
+    <div class="h">推しの紹介サイトを作る</div>
+    <div class="d">HTML と CSS だけで1ページのファンサイトを作る。
+      <b>課題ページ・スターター・完成見本</b>の3点セット。
+      スターターの ★ を順に埋めていけば完成する。</div>
+    <div class="tag">HTML / CSS ／ 2〜3時間</div>
+  </a>
+
+  <!-- ================= 最終作品 ================= -->
+  <h2 id="final">最終作品</h2>
+  <a class="day final" href="final/propose/index.html" style="display:block">
+    <div class="n">F I N A L &nbsp;/ &nbsp;B O A R D &nbsp;G A M E</div>
+    <div class="h">プロポーズの言葉を君に捧ぐよ</div>
+    <div class="d">手札のことばを組み合わせてプロポーズの文を作る、パーティ用のことば遊び。
+      DAY 1〜6 で覚えた文法だけで作られている。<b>クリックで遊べる。</b></div>
+    <div class="tag">HTML / CSS / JavaScript の3ファイル</div>
+  </a>
+
+  <!-- ================= さわって試す ================= -->
+  <h2 id="try">さわって試す</h2>
+  <p class="note sub">ブラウザだけで動く練習用のツール。<b>壊しても大丈夫</b>。</p>
+
+  <h3 class="grp">書いてみる</h3>
+  <div class="cards3">
+    <a class="mini try" href="playground/block-lab.html">
+      <b>ブロックで組む</b>
+      <span>打たずに積むだけ。流れ図がそのままプログラムになる。<b>DAY 5 の前に</b></span>
+    </a>
+    <a class="mini try" href="playground/index.html">
+      <b>ライブエディタ</b>
+      <span>左に書くと右がすぐ変わる。お手本15種とエラー表示つき</span>
+    </a>
+    <a class="mini try" href="playground/typing.html">
+      <b>記号タイピング</b>
+      <span><code>&lt;</code> <code>{</code> <code>"</code> <code>;</code> に指を慣らす。1日1分でいい</span>
+    </a>
+  </div>
+
+  <h3 class="grp">CSSの効き方を見る</h3>
+  <div class="cards3">
+    <a class="mini try" href="playground/css-gallery.html">
+      <b>CSS見本帳</b>
+      <span>これを選ぶとこうなる、を実物で104個。クリックでコードをコピー</span>
+    </a>
+    <a class="mini try" href="playground/css-lab.html">
+      <b>CSS体験ラボ</b>
+      <span>スライダーで padding・Flexbox・影がどう変わるかを見る</span>
+    </a>
+    <a class="mini try" href="playground/layout-lab.html">
+      <b>レイアウト練習</b>
+      <span>お題と同じ見た目になるよう値を選ぶ。全9問</span>
+    </a>
+  </div>
+
+  <h3 class="grp">素材を決める</h3>
+  <div class="cards3">
+    <a class="mini try" href="playground/color-lab.html">
+      <b>色のページ</b>
+      <span>色を作ると16進・rgb・hslが同時に出る。名前140色の表と、3色を試す見本サイト</span>
+    </a>
+    <a class="mini try" href="playground/image-lab.html">
+      <b>写真のページ</b>
+      <span>重い写真をここで軽くできる。形式の使い分け・altの書き方・使っていい写真</span>
+    </a>
+    <a class="mini try" href="playground/font-lab.html">
+      <b>フォントのページ</b>
+      <span>見本・名前・貼るだけで使えるコマンド。持っていないフォントも使える</span>
+    </a>
+  </div>
+
+  <h3 class="grp">手が止まったら</h3>
+  <div class="cards2">
+    <a class="mini try" href="playground/snippets.html">
+      <b>あると便利なCSS</b>
+      <span>まんなか寄せ・はみ出し・スマホ対応。よく使う書き方を探す場所</span>
+    </a>
+    <a class="mini try" href="playground/ask-ai.html">
+      <b>AIへの質問文メーカー</b>
+      <span>空欄を埋めると、そのまま貼れる質問文ができる</span>
+    </a>
+  </div>
+
+  <h2 id="examples">作例（こんなのが作れる）</h2>
+  <p class="note sub">全部この講座の範囲だけ。<b>コピーして中身を書き換える</b>のが一番速い上達法。</p>
+  <div class="cards2">
+    <a class="mini ex wide" href="examples/index.html">
+      <b>作例集</b>
+      <span>おみくじ／割り勘けいさん／誕生日カード／リンク集。それぞれ「どこを改造すると何が変わるか」つき</span>
+    </a>
+  </div>
+
   <!-- ================= 資料 ================= -->
-  <h2>資料</h2>
+  <h2 id="reference">資料</h2>
 
   <h3 class="grp">まず読む</h3>
   <div class="cards2">
@@ -222,7 +310,7 @@
       <b>パソコンとファイルの基本</b>
       <span>半角と全角、拡張子、パス、保存。<b>詰まるのは文法よりここ</b></span>
     </a>
-    <a class="mini start" href="reference/symbols.html" style="grid-column:span 2">
+    <a class="mini start wide" href="reference/symbols.html">
       <b>記号と英単語の読み方</b>
       <span>「なみかっこ」「エイチレフ」…　読めないと質問も検索もできない。よく出る英単語の意味つき</span>
     </a>
@@ -271,7 +359,7 @@
       <b>用語辞典</b>
       <span>DOM・パス・キャッシュ…　短い日本語で</span>
     </a>
-    <a class="mini" href="reference/myths.html" style="grid-column:span 3">
+    <a class="mini wide" href="reference/myths.html">
       <b>よくある勘違い</b>
       <span>エラーは出ないのに遠回りする話。JavaScriptとJava／保存とリロード／画像の権利／AIの限界など</span>
     </a>
@@ -295,70 +383,24 @@
       <b>CSSプロパティ一覧</b>
       <span>よく使うものだけ厳選。セレクタ・単位も</span>
     </a>
-    <a class="mini" href="reference/js-syntax.html" style="grid-column:span 2">
+    <a class="mini wide" href="reference/js-syntax.html">
       <b>JavaScript構文一覧</b>
       <span>変数から localStorage まで。<b>C言語との対応表</b>つき</span>
     </a>
   </div>
 
-  <h3 class="grp">教える人へ</h3>
+  <h2 id="teach">教える人へ</h2>
   <div class="cards2">
-    <a class="mini teach" href="reference/book-map.html" style="grid-column:span 2">
+    <a class="mini teach wide" href="reference/book-map.html">
       <b>本との対応表</b>
       <span>『1冊ですべて身につく HTML &amp; CSSとWebデザイン入門講座』（Mana／SBクリエイティブ）の
         <b>どの章がどのDAYにあたるか</b>。宿題の出し方と、順番が違うところの注意つき</span>
     </a>
-    <a class="mini teach" href="reference/teaching-guide.html" style="grid-column:span 2">
+    <a class="mini teach wide" href="reference/teaching-guide.html">
       <b>教える側の進行メモ</b>
       <span>各回の時間配分・詰まりやすい所・そのときの声かけ。<b>答えをすぐ言わないための誘導のしかた</b>も</span>
     </a>
   </div>
-
-  <!-- ================= 実習 ================= -->
-  <h2>実習ファイル（見本）</h2>
-  <p class="note">先に自分で書いてから開いて。写経だけだと身につかない。</p>
-  <div class="cards3">
-    <a class="mini play" href="practice/day1/index.html">
-      <b>DAY 1 ／ HTMLだけ</b><span>自己紹介ページ（step1・step2 あり）</span>
-    </a>
-    <a class="mini play" href="practice/day2/index.html">
-      <b>DAY 2 ／ 3ページ</b><span>index・spec・contact</span>
-    </a>
-    <a class="mini play" href="practice/day3/index.html">
-      <b>DAY 3 ／ CSS基本</b><span>色・文字・余白を当てた版</span>
-    </a>
-    <a class="mini play" href="practice/day4/index.html">
-      <b>DAY 4 ／ レイアウト</b><span>Flexbox・Grid・レスポンシブ</span>
-    </a>
-    <a class="mini play" href="practice/day5/index.html">
-      <b>DAY 5 ／ JS基本</b><span>5つのボタン＋音を鳴らす</span>
-    </a>
-    <a class="mini play" href="practice/day6/index.html">
-      <b>DAY 6 ／ データ</b><span>配列・状態・保存</span>
-    </a>
-  </div>
-
-  <!-- ================= 応用演習 ================= -->
-  <h2>応用演習（自分で作る）</h2>
-  <p class="note">見本を写すのはここまで。<b>白紙から自分のサイトを作る</b>最初の課題。DAY 4 のあとに出す。</p>
-  <a class="day final" href="final/oshi/index.html" style="display:block">
-    <div class="n">W O R K &nbsp;/ &nbsp;F A N &nbsp;S I T E</div>
-    <div class="h">推しの紹介サイトを作る</div>
-    <div class="d">HTML と CSS だけで1ページのファンサイトを作る。
-      <b>課題ページ・スターター・完成見本</b>の3点セット。
-      スターターの ★ を順に埋めていけば完成する。</div>
-    <div class="tag">HTML / CSS ／ 2〜3時間</div>
-  </a>
-
-  <!-- ================= 最終作品 ================= -->
-  <h2>最終作品</h2>
-  <a class="day final" href="final/propose/index.html" style="display:block">
-    <div class="n">F I N A L &nbsp;/ &nbsp;B O A R D &nbsp;G A M E</div>
-    <div class="h">プロポーズの言葉を君に捧ぐよ</div>
-    <div class="d">手札のことばを組み合わせてプロポーズの文を作る、パーティ用のことば遊び。
-      DAY 1〜6 で覚えた文法だけで作られている。<b>クリックで遊べる。</b></div>
-    <div class="tag">HTML / CSS / JavaScript の3ファイル</div>
-  </a>
 
   <div class="fusen" data-c="green">
     <b>フォルダの中身</b>

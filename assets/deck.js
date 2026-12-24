@@ -148,7 +148,7 @@
   function fit() {
     if (!deck) return;
     /* 木の机が必ず少し見えるように、上下左右 36px ぶんの余白込みで縮尺を決める */
-    var s = Math.min(window.innerWidth / (1280 + 72), window.innerHeight / (720 + 72));
+    var s = Math.min(stage.clientWidth / (1280 + 72), stage.clientHeight / (720 + 72));
     deck.style.transform = 'scale(' + s + ')';
   }
 
@@ -168,7 +168,8 @@
     var bar = document.createElement('div'); bar.className = 'bar-top';
     var nav = document.createElement('div'); nav.className = 'nav';
     nav.innerHTML =
-      '<button data-a="prev">◀</button><button data-a="next">▶</button>' +
+      '<a href="../index.html">もくじ</a>' +
+      '<button data-a="prev" aria-label="前へ">◀</button><button data-a="next" aria-label="次へ">▶</button>' +
       '<span class="no"></span><span class="ttl"></span>' +
       '<button data-a="ov">一覧 (O)</button><button data-a="full">全画面 (F)</button>' +
       '<button data-a="print">PDF (Ctrl+P)</button>';
@@ -220,6 +221,8 @@
     show(isFinite(start) && start > 0 ? start - 1 : 0);
 
     document.addEventListener('keydown', function (e) {
+      // ボタンやリンクを選んでいるときの Space は、そのボタンを押す操作に使う
+      if (e.key === ' ' && e.target.closest('button, a')) return;
       var ov = document.querySelector('.overview');
       if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { show(cur + 1); e.preventDefault(); }
       else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { show(cur - 1); e.preventDefault(); }
@@ -229,6 +232,20 @@
       else if (e.key === 'f' || e.key === 'F') toggleFull();
       else if (e.key === 'Escape') ov.classList.remove('on');
     });
+    /* スワイプ：左へ払うと次、右へ払うと前。コードの横スクロールとはぶつからないようにする */
+    var sx = null, sy = 0;
+    document.addEventListener('touchstart', function (e) {
+      sx = e.touches.length === 1 && !e.target.closest('.nav, .overview, .code') ? e.touches[0].clientX : null;
+      sy = e.touches[0].clientY;
+    }, { passive: true });
+    document.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      if (window.visualViewport && window.visualViewport.scale > 1.05) return; // 拡大して読んでいる最中
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) show(cur + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
     document.addEventListener('click', function (e) {
       if (e.target.closest('.nav') || e.target.closest('.overview') || e.target.closest('.code')) return;
       if (e.clientX > window.innerWidth * 0.5) show(cur + 1); else show(cur - 1);

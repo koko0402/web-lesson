@@ -38,7 +38,7 @@
   #txt{ max-width:100%; }
 
   /* ---- 影・角丸 ---- */
-  #deco{ background:#fff; display:grid; place-items:center; width:220px; height:130px; font-size:16px; }
+  #decoBox{ background:#fff; display:grid; place-items:center; width:220px; height:130px; font-size:16px; }
 </style>
 </head>
 <body>
@@ -191,7 +191,7 @@
       <div class="outcode" id="dCode"></div>
     </div>
     <div class="stage">
-      <div id="deco">ボタン</div>
+      <div id="decoBox">ボタン</div>
     </div>
   </div>
 
@@ -347,7 +347,7 @@ function drawDeco() {
   $("#dSav").textContent = sa.toFixed(2);
 
   const shadow = "0 " + sy + "px " + sb + "px rgba(0, 0, 0, " + sa.toFixed(2) + ")";
-  const d = $("#deco");
+  const d = $("#decoBox");
   d.style.background = bg;
   d.style.color = fg;
   d.style.borderRadius = r + "px";

@@ -36,6 +36,9 @@ body{
   border-radius:4px; position:relative;
 }
 
+a{ color:var(--blue); }
+:focus-visible{ outline:3px solid var(--blue); outline-offset:2px; }
+
 .crumb{ font-size:14px; color:var(--ink-2); margin-bottom:4px; }
 .crumb a{ color:var(--blue); text-decoration:none; }
 .crumb a:hover{ text-decoration:underline; }
@@ -124,3 +127,17 @@ select, input[type="text"]{
 .outcode .p{ color:#7fc4ff; }
 .outcode .v{ color:#ffd479; }
 .outcode .s{ color:#c48cff; }
+
+.grid2 > *{ min-width:0; }
+
+/* ---- スマホ ---- */
+@media (max-width:600px){
+  body{ padding:12px 8px 40px; }
+  .sheet{ padding:24px 16px 32px; }
+  h1{ font-size:28px; line-height:1.4; }
+  h2{ font-size:21px; }
+  .panel{ padding:14px; }
+  /* 名前と値を上の段、つまみを下の段に */
+  .ctrl{ grid-template-columns:1fr auto; gap:2px 10px; margin-bottom:12px; }
+  .ctrl input{ grid-column:1 / -1; grid-row:2; }
+}

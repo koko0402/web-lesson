@@ -49,7 +49,7 @@ body::after{
 
 /* ---------- ステージ（1280x720 を画面に合わせて拡大縮小） ---------- */
 .stage{
-  position:fixed; inset:0; display:grid; place-items:center; z-index:1;
+  position:fixed; inset:0; display:grid; grid-template:100% / 100%; place-items:center; z-index:1;
 }
 .deck{
   width:var(--w); height:var(--h);
@@ -423,6 +423,8 @@ table.tbl.sm th,table.tbl.sm td{ padding:5px 8px; }
   opacity:0; transition:opacity .2s;
 }
 .stage:hover ~ .nav,.nav:hover{ opacity:1; }
+.nav:focus-within{ opacity:1; }
+.nav a{ color:inherit; white-space:nowrap; }
 .nav button{
   font:inherit; color:inherit; background:rgba(255,255,255,.12);
   border:1px solid rgba(255,255,255,.28); border-radius:4px;
@@ -430,6 +432,14 @@ table.tbl.sm th,table.tbl.sm td{ padding:5px 8px; }
 }
 .nav button:hover{ background:rgba(255,255,255,.24); }
 .nav .ttl{ flex:1; opacity:.8; font-family:var(--f-body); }
+/* 指で操作する画面は「乗せる」ができないので、出したままにする */
+@media (hover:none){ .nav{ opacity:1; } .stage{ bottom:52px; } }
+@media (max-width:700px){
+  .nav{ gap:8px; padding:8px 10px calc(10px + env(safe-area-inset-bottom)); }
+  .nav .ttl{ visibility:hidden; }
+  .nav button{ padding:8px 12px; white-space:nowrap; }
+  .nav [data-a="full"],.nav [data-a="print"]{ display:none; }
+}
 .bar-top{
   position:fixed; left:0; top:0; height:4px; z-index:21;
   background:var(--red); transition:width .25s;

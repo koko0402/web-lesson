@@ -11,7 +11,7 @@
   .bar .sp{ flex:1; }
 
   .work{ display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:stretch; }
-  @media (max-width:960px){ .work{ grid-template-columns:1fr; } }
+  @media (max-width:960px){ .work{ grid-template-columns:minmax(0,1fr); } }
 
   /* ---- エディタ ---- */
   .ed{ display:flex; flex-direction:column; min-height:520px; }
@@ -39,7 +39,7 @@
     white-space:pre;          /* 1行ずつ縦に並べる */
   }
   .edbox textarea{
-    flex:1; border:none; outline:none; resize:none;
+    flex:1; min-width:0; border:none; outline:none; resize:none;
     background:var(--code-bg); color:#e8e6df; caret-color:#ffd479;
     font-family:var(--f-code); font-size:13.5px; line-height:1.65;
     padding:12px 14px 12px 10px; tab-size:2; white-space:pre; overflow-wrap:normal;
@@ -124,7 +124,7 @@
       </div>
       <div class="edbox">
         <div class="gutter" id="gutter">1</div>
-        <textarea id="code" spellcheck="false" placeholder="ここに書きます"></textarea>
+        <textarea id="code" aria-label="コード" spellcheck="false" placeholder="ここに書きます"></textarea>
       </div>
     </div>
 
