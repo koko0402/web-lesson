@@ -113,7 +113,18 @@
     apply();
   }
 
-  function init() { buildCode(); setupSearch(); }
+  /* ---------- 表を横スクロールの箱に入れる ---------- */
+  function wrapTables() {
+    Array.prototype.forEach.call(document.querySelectorAll('.sheet table'), function (t) {
+      var box = document.createElement('div');
+      // 3列以上の表は、せまい画面で縦に潰れないよう最低幅を持たせる（ref.css の .tbl.cols）
+      box.className = t.rows[0] && t.rows[0].cells.length > 2 ? 'tbl cols' : 'tbl';
+      t.parentNode.insertBefore(box, t);
+      box.appendChild(t);
+    });
+  }
+
+  function init() { buildCode(); wrapTables(); setupSearch(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
